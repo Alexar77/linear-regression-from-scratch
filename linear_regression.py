@@ -26,6 +26,10 @@ class LinearRegression:
             raise ValueError("y πρέπει να είναι διάνυσμα στήλης σχήματος (N, 1)")
         if X.shape[0] != y.shape[0]:
             raise ValueError("Διαφορετικό πλήθος δειγμάτων σε X και y")
+        if X.shape[0] == 0 or X.shape[1] == 0:
+            raise ValueError("Τα δεδομένα είναι κενά")
+        if not (np.isfinite(X).all() and np.isfinite(y).all()):
+            raise ValueError("Τα X και y δεν πρέπει να έχουν NaN ή άπειρες τιμές")
         return X, y
 
     @property
